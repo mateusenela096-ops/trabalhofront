@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verde Vivo — Plantas & Natureza</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav class="navbar navbar-expand-lg navbar-verde sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8 2 4 5 4 10c0 3.5 2 6.5 5 8l-1 4h8l-1-4c3-1.5 5-4.5 5-8 0-5-4-8-8-8z"/>
+        </svg>
+        Verde Vivo
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#vitrine">Plantas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="selecionado.html">Item Selecionado</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ░░ BANNER ░░ -->
+  <section class="banner">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7 banner-content">
+          <div class="banner-badge">🌿 Entrega em todo o Brasil</div>
+          <h1>Traga a natureza<br/>para o seu <em>lar</em></h1>
+          <p>Plantas cuidadosamente selecionadas para transformar qualquer espaço em um ambiente mais vivo, saudável e cheio de personalidade.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#vitrine" class="btn-primary-verde">Ver catálogo</a>
+            <a href="#depoimentos" class="btn-outline-verde">O que dizem de nós</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-flex justify-content-center">
+          <div class="banner-emoji-grid">
+            <div class="banner-emoji-card">
+              <span class="emoji">🪴</span>
+              <span>Plantas de interior</span>
+            </div>
+            <div class="banner-emoji-card">
+              <span class="emoji">🌵</span>
+              <span>Suculentas</span>
+            </div>
+            <div class="banner-emoji-card">
+              <span class="emoji">🌸</span>
+              <span>Flores ornamentais</span>
+            </div>
+            <div class="banner-emoji-card">
+              <span class="emoji">🌿</span>
+              <span>Ervas aromáticas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ VITRINE ░░ -->
+  <section class="vitrine" id="vitrine">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Catálogo</span>
+        <h2 class="section-title">Nossas plantas favoritas</h2>
+        <p class="section-sub mx-auto">Cada planta é embalada com cuidado e acompanha manual de cultivo.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="produto-card">
+            <div class="card-img-wrapper">
+              <img src="img/monstera-deliciosa.png" alt="Monstera Deliciosa"/>
+              <span class="card-badge novidade">Mais vendida</span>
+            </div>
+            <div class="card-body-custom">
+              <div class="card-categoria">Plantas de interior</div>
+              <h3 class="card-titulo">Monstera Deliciosa</h3>
+              <p class="card-desc">Conhecida como costela-de-adão, é a queridinha do decor moderno. Folhas grandes e marcantes, fácil de cuidar.</p>
+              <div class="card-preco">R$ 89,90 <small>/ unidade</small></div>
+              <a href="selecionado.html" class="btn-card" onclick="localStorage.setItem('plantaId','1')">Ver detalhes →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="produto-card">
+            <div class="card-img-wrapper">
+              <img src="img/suculenta-echeveria.png" alt="Suculenta Echeveria"/>
+              <span class="card-badge">Coleção</span>
+            </div>
+            <div class="card-body-custom">
+              <div class="card-categoria">Suculentas</div>
+              <h3 class="card-titulo">Suculenta Echeveria</h3>
+              <p class="card-desc">Resistente, elegante e perfeita para quem não tem muito tempo. Ideal para mesa de trabalho ou janelas ensolaradas.</p>
+              <div class="card-preco">R$ 24,90 <small>/ unidade</small></div>
+              <a href="selecionado.html" class="btn-card" onclick="localStorage.setItem('plantaId','2')">Ver detalhes →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="produto-card">
+            <div class="card-img-wrapper">
+              <img src="img/samambaia.png" alt="Samambaia Boston"/>
+              <span class="card-badge oferta">Oferta</span>
+            </div>
+            <div class="card-body-custom">
+              <div class="card-categoria">Samambaias</div>
+              <h3 class="card-titulo">Samambaia Boston</h3>
+              <p class="card-desc">Suas folhas exuberantes e pendentes criam um efeito visual incrível em varandas e ambientes úmidos.</p>
+              <div class="card-preco">R$ 54,90 <small>/ unidade</small></div>
+              <a href="selecionado.html" class="btn-card" onclick="localStorage.setItem('plantaId','3')">Ver detalhes →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="produto-card">
+            <div class="card-img-wrapper">
+              <img src="img/lavanda-provence.png" alt="Lavanda"/>
+            </div>
+            <div class="card-body-custom">
+              <div class="card-categoria">Ervas aromáticas</div>
+              <h3 class="card-titulo">Lavanda Provence</h3>
+              <p class="card-desc">Perfume inconfundível e flores lilás encantadoras. Afasta insetos, acalma e embeleza qualquer cantinho.</p>
+              <div class="card-preco">R$ 39,90 <small>/ unidade</small></div>
+              <a href="selecionado.html" class="btn-card" onclick="localStorage.setItem('plantaId','4')">Ver detalhes →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="produto-card">
+            <div class="card-img-wrapper">
+              <img src="img/cacto-coluna.png" alt="Cacto São-pedro"/>
+              <span class="card-badge novidade">Novidade</span>
+            </div>
+            <div class="card-body-custom">
+              <div class="card-categoria">Cactos</div>
+              <h3 class="card-titulo">Cacto Coluna</h3>
+              <p class="card-desc">Presença marcante e baixíssima manutenção. Cresce verticalmente e dá um ar descolado e moderno ao ambiente.</p>
+              <div class="card-preco">R$ 69,90 <small>/ unidade</small></div>
+              <a href="selecionado.html" class="btn-card" onclick="localStorage.setItem('plantaId','5')">Ver detalhes →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="produto-card">
+            <div class="card-img-wrapper">
+              <img src="img/orquidea.png" alt="Orquídea Phalaenopsis"/>
+            </div>
+            <div class="card-body-custom">
+              <div class="card-categoria">Flores ornamentais</div>
+              <h3 class="card-titulo">Orquídea Phalaenopsis</h3>
+              <p class="card-desc">A rainha das flores de interior. Elegante, sofisticada e com floradas que duram meses inteiros.</p>
+              <div class="card-preco">R$ 119,90 <small>/ unidade</small></div>
+              <a href="selecionado.html" class="btn-card" onclick="localStorage.setItem('plantaId','6')">Ver detalhes →</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ░░ DEPOIMENTOS ░░ -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Depoimentos</span>
+        <h2 class="section-title">O que nossos clientes dizem</h2>
+        <p class="section-sub mx-auto">Mais de 3.800 clientes felizes por todo o Brasil.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="depoimento-card">
+            <div class="estrelas">★★★★★</div>
+            <p class="depoimento-texto">Recebi a Monstera em perfeito estado, embalada com muito cuidado. Já está enraizada e crescendo lindamente no meu apartamento!</p>
+            <div class="depoimento-autor">
+              <div class="avatar">🌸</div>
+              <div>
+                <div class="autor-nome">Camila Ferreira</div>
+                <div class="autor-local">São Paulo, SP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="depoimento-card">
+            <div class="estrelas">★★★★★</div>
+            <p class="depoimento-texto">Comprei um kit de suculentas e o kit de ervas. Chegou em 3 dias com manual de cuidados e tudo. Superou minhas expectativas!</p>
+            <div class="depoimento-autor">
+              <div class="avatar">🌿</div>
+              <div>
+                <div class="autor-nome">Rafael Souza</div>
+                <div class="autor-local">Belo Horizonte, MG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="depoimento-card">
+            <div class="estrelas">★★★★★</div>
+            <p class="depoimento-texto">A lavanda que comprei transformou meu quarto. O cheiro é incrível e ela está florescendo no terceiro mês. Melhor compra do ano!</p>
+            <div class="depoimento-autor">
+              <div class="avatar">🌺</div>
+              <div>
+                <div class="autor-nome">Juliana Matos</div>
+                <div class="autor-local">Curitiba, PR</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="depoimento-card">
+            <div class="estrelas">★★★★☆</div>
+            <p class="depoimento-texto">Atendimento nota 10! Tive uma dúvida sobre regas e responderam em menos de 2 horas com um vídeo explicando tudo. Fidelizaram um cliente!</p>
+            <div class="depoimento-autor">
+              <div class="avatar">🪴</div>
+              <div>
+                <div class="autor-nome">Marcos Oliveira</div>
+                <div class="autor-local">Porto Alegre, RS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="depoimento-card">
+            <div class="estrelas">★★★★★</div>
+            <p class="depoimento-texto">Meu escritório ficou completamente diferente com as plantas do Verde Vivo. Minha produtividade e meu humor melhoraram muito!</p>
+            <div class="depoimento-autor">
+              <div class="avatar">🌱</div>
+              <div>
+                <div class="autor-nome">Letícia Gomes</div>
+                <div class="autor-local">Brasília, DF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="depoimento-card">
+            <div class="estrelas">★★★★★</div>
+            <p class="depoimento-texto">Presente para minha mãe que ama jardim. A orquídea chegou com flor aberta e embalagem linda. Ela amou! Com certeza vou comprar de novo.</p>
+            <div class="depoimento-autor">
+              <div class="avatar">🌻</div>
+              <div>
+                <div class="autor-nome">Pedro Almeida</div>
+                <div class="autor-local">Recife, PE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ░░ RODAPÉ ░░ -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <div class="rodape-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#7CB47C" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8 2 4 5 4 10c0 3.5 2 6.5 5 8l-1 4h8l-1-4c3-1.5 5-4.5 5-8 0-5-4-8-8-8z"/>
+            </svg>
+            Verde Vivo
+          </div>
+          <p style="font-size:0.87rem; line-height:1.7;">Levando natureza e bem-estar para lares e escritórios em todo o Brasil, desde 2019.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5>Navegação</h5>
+          <a href="index.html">Início</a>
+          <a href="#vitrine">Catálogo</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5>Categorias</h5>
+          <a href="#">Interior</a>
+          <a href="#">Suculentas</a>
+          <a href="#">Cactos</a>
+          <a href="#">Flores</a>
+          <a href="#">Ervas</a>
+        </div>
+        <div class="col-12 col-md-4">
+          <h5>Contato</h5>
+          <a href="#">📧 contato@verdevivo.com.br</a>
+          <a href="#">📞 (11) 9 8765-4321</a>
+          <a href="#">📍 São Paulo, SP — Brasil</a>
+          <div class="mt-3" style="display:flex; gap:0.75rem;">
+            <a href="#">🌐 Instagram</a>
+            <a href="#">🌐 Facebook</a>
+          </div>
+        </div>
+      </div>
+      <div class="rodape-bottom">
+        © 2025 Verde Vivo Plantas. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

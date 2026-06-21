@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detalhe da Planta — Verde Vivo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav class="navbar navbar-expand-lg navbar-verde sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#7CB47C" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8 2 4 5 4 10c0 3.5 2 6.5 5 8l-1 4h8l-1-4c3-1.5 5-4.5 5-8 0-5-4-8-8-8z"/>
+        </svg>
+        Verde Vivo
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#vitrine">Plantas</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#depoimentos">Depoimentos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="selecionado.html">Item Selecionado</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ░░ BREADCRUMB HERO ░░ -->
+  <div class="detalhe-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+          <li class="breadcrumb-item"><a href="index.html#vitrine">Catálogo</a></li>
+          <li class="breadcrumb-item active" id="breadcrumb-nome">Carregando...</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ░░ DETALHE ░░ -->
+  <section class="detalhe-section">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+
+        <!-- Imagem -->
+        <div class="col-12 col-lg-5">
+          <div class="detalhe-img-wrap">
+            <img id="detalhe-img" src="" alt="Planta selecionada"/>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="col-12 col-lg-7">
+          <div class="detalhe-categoria" id="detalhe-categoria"></div>
+          <h1 class="detalhe-nome" id="detalhe-nome"></h1>
+          <div class="detalhe-preco" id="detalhe-preco"></div>
+          <p class="detalhe-desc" id="detalhe-desc"></p>
+
+          <!-- Grid de informações -->
+          <div class="info-grid" id="detalhe-info-grid"></div>
+
+          <!-- Botões -->
+          <div class="d-flex flex-wrap gap-3 mt-2">
+            <button type="button" class="btn-comprar" data-bs-toggle="modal" data-bs-target="#modalCheckout">🛒 Tenho interesse</button>
+            <a href="index.html#vitrine" class="btn-voltar">← Voltar ao catálogo</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cuidados -->
+      <div class="cuidados-card" id="detalhe-cuidados"></div>
+
+    </div>
+  </section>
+
+  <!-- ░░ MODAL CHECKOUT ░░ -->
+  <div class="modal fade modal-checkout" id="modalCheckout" tabindex="-1" aria-labelledby="modalCheckoutLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+
+        <!-- Header -->
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCheckoutLabel">
+            🌿 Finalizar pedido
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body">
+
+          <!-- Stepper -->
+          <div class="checkout-steps" id="checkoutSteps">
+            <div class="step-item active" data-step="1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Dados</div>
+            </div>
+            <div class="step-item" data-step="2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Entrega</div>
+            </div>
+            <div class="step-item" data-step="3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Pagamento</div>
+            </div>
+            <div class="step-item" data-step="4">
+              <div class="step-circle">✓</div>
+              <div class="step-label">Confirmação</div>
+            </div>
+          </div>
+
+          <!-- Resumo do produto -->
+          <div class="checkout-resumo">
+            <img id="checkout-img" src="" alt="Produto"/>
+            <div>
+              <div class="resumo-nome" id="checkout-nome">—</div>
+              <div class="resumo-preco" id="checkout-preco">—</div>
+            </div>
+          </div>
+
+          <!-- PASSO 1: Dados pessoais -->
+          <div class="checkout-panel active" id="step-1">
+            <h6>👤 Seus dados</h6>
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label-verde">Nome completo *</label>
+                <input type="text" class="form-control-verde" id="campo-nome" placeholder="Ex: Maria da Silva"/>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-verde">E-mail *</label>
+                <input type="email" class="form-control-verde" id="campo-email" placeholder="Ex: maria@email.com"/>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-verde">Telefone / WhatsApp *</label>
+                <input type="tel" class="form-control-verde" id="campo-tel" placeholder="(11) 9 0000-0000"/>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-verde">CPF *</label>
+                <input type="text" class="form-control-verde" id="campo-cpf" placeholder="000.000.000-00" maxlength="14"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label-verde">Quantidade</label>
+                <div style="display:flex;align-items:center;gap:0.6rem;">
+                  <button type="button" onclick="alterarQtd(-1)" style="width:34px;height:34px;border-radius:50%;border:1.5px solid var(--verde-escuro);background:transparent;color:var(--verde-escuro);font-size:1.2rem;cursor:pointer;line-height:1;">−</button>
+                  <span id="qtd-display" style="font-size:1.1rem;font-weight:700;color:var(--verde-escuro);min-width:28px;text-align:center;">1</span>
+                  <button type="button" onclick="alterarQtd(1)" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--verde-escuro);color:var(--branco);font-size:1.2rem;cursor:pointer;line-height:1;">+</button>
+                  <span id="total-display" style="margin-left:0.5rem;font-size:0.9rem;color:var(--texto-suave);"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASSO 2: Endereço -->
+          <div class="checkout-panel" id="step-2">
+            <h6>📦 Endereço de entrega</h6>
+            <div class="row g-3">
+              <div class="col-12 col-sm-5">
+                <label class="form-label-verde">CEP *</label>
+                <input type="text" class="form-control-verde" id="campo-cep" placeholder="00000-000" maxlength="9"/>
+              </div>
+              <div class="col-12 col-sm-7">
+                <label class="form-label-verde">Rua / Logradouro *</label>
+                <input type="text" class="form-control-verde" id="campo-rua" placeholder="Ex: Rua das Flores"/>
+              </div>
+              <div class="col-4 col-sm-3">
+                <label class="form-label-verde">Número *</label>
+                <input type="text" class="form-control-verde" id="campo-num" placeholder="123"/>
+              </div>
+              <div class="col-8 col-sm-5">
+                <label class="form-label-verde">Complemento</label>
+                <input type="text" class="form-control-verde" id="campo-comp" placeholder="Apto, bloco..."/>
+              </div>
+              <div class="col-12 col-sm-4">
+                <label class="form-label-verde">Bairro *</label>
+                <input type="text" class="form-control-verde" id="campo-bairro" placeholder="Centro"/>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-verde">Cidade *</label>
+                <input type="text" class="form-control-verde" id="campo-cidade" placeholder="São Paulo"/>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-verde">Estado *</label>
+                <select class="form-select-verde" id="campo-estado">
+                  <option value="">Selecione...</option>
+                  <option>AC</option><option>AL</option><option>AM</option><option>AP</option>
+                  <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                  <option>GO</option><option>MA</option><option>MG</option><option>MS</option>
+                  <option>MT</option><option>PA</option><option>PB</option><option>PE</option>
+                  <option>PI</option><option>PR</option><option>RJ</option><option>RN</option>
+                  <option>RO</option><option>RR</option><option>RS</option><option>SC</option>
+                  <option selected>SP</option><option>SE</option><option>TO</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-verde">Frete</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.3rem;">
+                  <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;background:var(--branco);border:1.5px solid #D8D4CE;border-radius:10px;padding:0.6rem 0.9rem;font-size:0.85rem;font-weight:500;">
+                    <input type="radio" name="frete" value="Sedex (2–4 dias) — R$ 18,90" checked style="accent-color:var(--verde-escuro);"/> Sedex — R$ 18,90 <span style="font-size:0.72rem;color:#999;">(2–4 dias)</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;background:var(--branco);border:1.5px solid #D8D4CE;border-radius:10px;padding:0.6rem 0.9rem;font-size:0.85rem;font-weight:500;">
+                    <input type="radio" name="frete" value="PAC (6–10 dias) — R$ 9,90" style="accent-color:var(--verde-escuro);"/> PAC — R$ 9,90 <span style="font-size:0.72rem;color:#999;">(6–10 dias)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASSO 3: Pagamento -->
+          <div class="checkout-panel" id="step-3">
+            <h6>💳 Pagamento</h6>
+            <div class="pagamento-opcoes">
+              <div class="pagamento-opcao selecionado" onclick="selecionarPag(this,'cartao')">
+                <span class="icone-pag">💳</span>
+                <span class="label-pag">Cartão</span>
+              </div>
+              <div class="pagamento-opcao" onclick="selecionarPag(this,'pix')">
+                <span class="icone-pag">⚡</span>
+                <span class="label-pag">PIX</span>
+              </div>
+              <div class="pagamento-opcao" onclick="selecionarPag(this,'boleto')">
+                <span class="icone-pag">📄</span>
+                <span class="label-pag">Boleto</span>
+              </div>
+            </div>
+
+            <!-- Campos cartão -->
+            <div class="cartao-campos visivel" id="campos-cartao">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label-verde">Número do cartão *</label>
+                  <input type="text" class="form-control-verde" id="campo-cartao" placeholder="0000 0000 0000 0000" maxlength="19"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-verde">Nome no cartão *</label>
+                  <input type="text" class="form-control-verde" placeholder="Ex: MARIA A SILVA"/>
+                </div>
+                <div class="col-6">
+                  <label class="form-label-verde">Validade *</label>
+                  <input type="text" class="form-control-verde" placeholder="MM/AA" maxlength="5"/>
+                </div>
+                <div class="col-6">
+                  <label class="form-label-verde">CVV *</label>
+                  <input type="text" class="form-control-verde" placeholder="123" maxlength="4"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-verde">Parcelamento</label>
+                  <select class="form-select-verde" id="campo-parcelas">
+                    <option>1× sem juros</option>
+                    <option>2× sem juros</option>
+                    <option>3× sem juros</option>
+                    <option>6× com juros de 1,99%</option>
+                    <option>12× com juros de 1,99%</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- PIX info -->
+            <div class="cartao-campos" id="campos-pix" style="text-align:center;padding:1rem 0;">
+              <div style="font-size:3rem;margin-bottom:0.5rem;">⚡</div>
+              <p style="font-size:0.9rem;color:var(--texto-suave);">Após confirmar, você receberá o QR Code do PIX por e-mail. O pedido é processado em até <strong>30 minutos</strong> após o pagamento.</p>
+              <div style="background:var(--verde-claro);border-radius:10px;padding:0.7rem;font-size:0.82rem;color:var(--verde-escuro);font-weight:600;margin-top:0.5rem;">5% de desconto no PIX 🎉</div>
+            </div>
+
+            <!-- Boleto info -->
+            <div class="cartao-campos" id="campos-boleto" style="text-align:center;padding:1rem 0;">
+              <div style="font-size:3rem;margin-bottom:0.5rem;">📄</div>
+              <p style="font-size:0.9rem;color:var(--texto-suave);">O boleto bancário vence em <strong>3 dias úteis</strong>. O pedido é enviado após a confirmação do pagamento pelo banco (1–2 dias úteis).</p>
+            </div>
+          </div>
+
+          <!-- PASSO 4: Sucesso -->
+          <div class="checkout-panel" id="step-4">
+            <div class="sucesso-panel">
+              <div class="sucesso-icone">🌿</div>
+              <h4 class="sucesso-titulo">Pedido realizado!</h4>
+              <p class="sucesso-sub">Obrigado pelo seu pedido, <strong id="sucesso-cliente">—</strong>! Em breve você receberá um e-mail com todos os detalhes e o código de rastreio.</p>
+              <div class="sucesso-info" id="sucesso-info-box"></div>
+              <button class="btn-fechar-sucesso" data-bs-dismiss="modal">Voltar à loja 🌱</button>
+            </div>
+          </div>
+
+        </div><!-- /modal-body -->
+
+        <!-- Footer com botões de navegação -->
+        <div class="modal-footer" id="modal-footer-btns">
+          <button type="button" class="btn-voltar-step" id="btn-voltar-step" onclick="voltarStep()" style="display:none;">← Voltar</button>
+          <button type="button" class="btn-avancar" id="btn-avancar" onclick="avancarStep()">Continuar →</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ RODAPÉ ░░ -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <div class="rodape-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#7CB47C" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8 2 4 5 4 10c0 3.5 2 6.5 5 8l-1 4h8l-1-4c3-1.5 5-4.5 5-8 0-5-4-8-8-8z"/>
+            </svg>
+            Verde Vivo
+          </div>
+          <p style="font-size:0.87rem; line-height:1.7;">Levando natureza e bem-estar para lares e escritórios em todo o Brasil, desde 2019.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5>Navegação</h5>
+          <a href="index.html">Início</a>
+          <a href="index.html#vitrine">Catálogo</a>
+          <a href="index.html#depoimentos">Depoimentos</a>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5>Categorias</h5>
+          <a href="#">Interior</a>
+          <a href="#">Suculentas</a>
+          <a href="#">Cactos</a>
+          <a href="#">Flores</a>
+          <a href="#">Ervas</a>
+        </div>
+        <div class="col-12 col-md-4">
+          <h5>Contato</h5>
+          <a href="#">📧 contato@verdevivo.com.br</a>
+          <a href="#">📞 (11) 9 8765-4321</a>
+          <a href="#">📍 São Paulo, SP — Brasil</a>
+        </div>
+      </div>
+      <div class="rodape-bottom">
+        © 2025 Verde Vivo Plantas. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ─── Base de dados das plantas ───
+    const plantas = {
+      1: {
+        nome: "Monstera Deliciosa",
+        categoria: "Plantas de Interior",
+        preco: "R$ 89,90",
+        imagem: "img/monstera-deliciosa.png",
+        descricao: `A Monstera Deliciosa, popularmente conhecida como costela-de-adão, é originária das florestas tropicais da América Central e se tornou um dos símbolos do design interior contemporâneo. Suas folhas grandes, verde-brilhantes e marcadas por recortes naturais únicos criam um visual inconfundível que combina com estilos modernos, boho, escandinavo e tropical. É uma planta de crescimento relativamente rápido e extremamente resistente, suportando bem a vida em apartamentos. Cada exemplar é cultivado em estufa controlada por 90 dias antes de chegar até você.`,
+        infos: [
+          { label: "Luz ideal", valor: "Indireta brilhante" },
+          { label: "Rega", valor: "1× por semana" },
+          { label: "Temperatura", valor: "18°C a 30°C" },
+          { label: "Tamanho", valor: "30–40 cm (vaso 15cm)" },
+          { label: "Origem", valor: "América Central" },
+          { label: "Dificuldade", valor: "Fácil" }
+        ],
+        cuidados: [
+          { icone: "☀️", texto: "Mantenha em local com luz indireta brilhante — longe do sol direto que queima as folhas." },
+          { icone: "💧", texto: "Regue somente quando a camada superficial (2–3 cm) do substrato estiver seca. No verão, pode ser 2× por semana." },
+          { icone: "💨", texto: "Borrife as folhas ou use umidificador — ela ama ambientes úmidos. Evite perto de ar-condicionado." },
+          { icone: "🌱", texto: "Adubar a cada 30 dias com fertilizante líquido para folhagens, diluído na metade da dose indicada." },
+          { icone: "🪣", texto: "Repotenciar quando as raízes aparecerem pelos furos do vaso — geralmente a cada 1–2 anos." }
+        ]
+      },
+      2: {
+        nome: "Suculenta Echeveria",
+        categoria: "Suculentas",
+        preco: "R$ 24,90",
+        imagem: "img/suculenta-echeveria.png",
+        descricao: `A Echeveria é uma das suculentas mais amadas do mundo, e não é sem motivo: suas rosetas simétricas de folhas carnosas — que variam do verde-acinzentado ao lilás e rosa — formam uma composição praticamente perfeita. Originária do México e América Central, ela evoluiu para prosperar em condições áridas, tornando-se ideal para quem tem uma rotina intensa e esquece de regar. Cada unidade acompanha vaso de cerâmica artesanal de 8 cm e substrato especial para suculentas. Perfeita para mesas, prateleiras e arranjos em grupo.`,
+        infos: [
+          { label: "Luz ideal", valor: "Sol direto ou indireta" },
+          { label: "Rega", valor: "1× a cada 2 semanas" },
+          { label: "Temperatura", valor: "10°C a 35°C" },
+          { label: "Tamanho", valor: "8–12 cm (vaso 8 cm)" },
+          { label: "Origem", valor: "México" },
+          { label: "Dificuldade", valor: "Muito fácil" }
+        ],
+        cuidados: [
+          { icone: "☀️", texto: "Prefere pelo menos 4h de sol direto por dia. Janelas voltadas para o norte ou leste são ideais." },
+          { icone: "💧", texto: "Regue apenas quando o substrato estiver completamente seco. Em excesso, a raiz apodrece." },
+          { icone: "🌡️", texto: "Suporta frio moderado, mas não gelada. Em dias muito quentes, afaste do sol do meio-dia." },
+          { icone: "🪣", texto: "Use sempre substrato específico para cactos e suculentas, com boa drenagem." },
+          { icone: "✂️", texto: "Retire folhas secas da base com cuidado — elas podem ser usadas para propagação!" }
+        ]
+      },
+      3: {
+        nome: "Samambaia Boston",
+        categoria: "Samambaias",
+        preco: "R$ 54,90",
+        imagem: "img/samambaia.png",
+        descricao: `A Samambaia Boston (Nephrolepis exaltata) é uma das plantas de interior mais populares do mundo, conhecida por suas frondes arqueadas e densas que criam uma cortina de verde exuberante. É uma excelente purificadora de ar — segundo estudos da NASA, ela remove formaldeído e benzeno do ambiente. Ideal para varandas cobertas, banheiros e quartos com boa luminosidade difusa. Nossa Boston é cultivada por 6 meses em estufa úmida, chegando até você com raízes estabelecidas e pronta para crescer. Cada vaso acompanha suporte de macramê artesanal.`,
+        infos: [
+          { label: "Luz ideal", valor: "Indireta moderada" },
+          { label: "Rega", valor: "3× por semana" },
+          { label: "Temperatura", valor: "15°C a 26°C" },
+          { label: "Tamanho", valor: "40–60 cm (vaso 20 cm)" },
+          { label: "Origem", valor: "América Tropical" },
+          { label: "Dificuldade", valor: "Intermediária" }
+        ],
+        cuidados: [
+          { icone: "☀️", texto: "Evite sol direto — as folhas ficam amareladas. Prefere luz difusa e constante." },
+          { icone: "💧", texto: "Mantenha o substrato levemente úmido. Regue frequentemente mas sem encharcar." },
+          { icone: "💨", texto: "Adora umidade! Borrife as folhas diariamente ou coloque perto de prato com água e pedras." },
+          { icone: "🌡️", texto: "Sensível ao vento frio e ao ar-condicionado. Prefere temperaturas estáveis." },
+          { icone: "🌱", texto: "Fertilize mensalmente na primavera e verão com fertilizante equilibrado (NPK 10-10-10)." }
+        ]
+      },
+      4: {
+        nome: "Lavanda Provence",
+        categoria: "Ervas Aromáticas",
+        preco: "R$ 39,90",
+        imagem: "img/lavanda-provence.png",
+        descricao: `A Lavanda Provence (Lavandula x intermedia) é a variedade mais perfumada e resistente do grupo — cultivada nas encostas ensolaradas da Provence francesa, ela traz consigo toda a poesia daquela região. Suas flores lilás produzem um óleo essencial com reconhecidas propriedades calmantes e repelentes naturais. Em casa, funciona na varanda, no jardim ou em vasos grandes perto de janelas muito ensolaradas. O aroma relaxante transforma qualquer ambiente e as flores secas mantêm o perfume por meses. Enviamos com instruções de secagem e de extração de óleo.`,
+        infos: [
+          { label: "Luz ideal", valor: "Sol pleno (6h+/dia)" },
+          { label: "Rega", valor: "1× por semana" },
+          { label: "Temperatura", valor: "5°C a 35°C" },
+          { label: "Tamanho", valor: "25–35 cm (vaso 18 cm)" },
+          { label: "Origem", valor: "Mediterrâneo / França" },
+          { label: "Dificuldade", valor: "Fácil" }
+        ],
+        cuidados: [
+          { icone: "☀️", texto: "Exige sol pleno — pelo menos 6 horas de luz direta por dia. Sem sol, não floresce." },
+          { icone: "💧", texto: "Regue moderadamente. A lavanda prefere solo levemente seco entre as regas — não tolera encharcamento." },
+          { icone: "✂️", texto: "Pode ao final de cada florada, cortando 1/3 das hastes. Isso estimula nova floração e mantém a forma." },
+          { icone: "🪣", texto: "Use substrato bem drenado, levemente alcalino. Misture areia grossa ou perlita ao terra comum." },
+          { icone: "❄️", texto: "Resiste a geadas leves, mas em regiões muito frias, cubra a planta ou traga para dentro no inverno." }
+        ]
+      },
+      5: {
+        nome: "Cacto Coluna",
+        categoria: "Cactos",
+        preco: "R$ 69,90",
+        imagem: "img/cacto-coluna.png",
+        descricao: `O Cacto Coluna (Cereus repandus) é uma das espécies mais imponentes e versáteis para ambientes modernos. Seu crescimento vertical e lento — podendo atingir metros ao longo dos anos — cria uma presença escultural que dispensa outros enfeites. Originário da América do Sul, é extremamente adaptado ao clima seco e quente, o que o torna perfeito para varandas, jardins e salas bem iluminadas. Nossa seleção especial inclui exemplares de 40–50 cm com tronco já bem desenvolvido, em vaso de concreto artesanal de 15 cm. A planta mais low-maintenance do nosso catálogo.`,
+        infos: [
+          { label: "Luz ideal", valor: "Sol direto" },
+          { label: "Rega", valor: "1× a cada 3 semanas" },
+          { label: "Temperatura", valor: "8°C a 40°C" },
+          { label: "Tamanho", valor: "40–50 cm (vaso 15 cm)" },
+          { label: "Origem", valor: "América do Sul" },
+          { label: "Dificuldade", valor: "Muito fácil" }
+        ],
+        cuidados: [
+          { icone: "☀️", texto: "Quanto mais sol, melhor. Pode ficar em varandas abertas o ano todo em climas tropicais." },
+          { icone: "💧", texto: "Regue muito raramente. No verão, 1× a cada 2–3 semanas. No inverno, 1× ao mês é suficiente." },
+          { icone: "🧤", texto: "Use luvas de couro grossa ao manuseá-lo — os espinhos são duros e pontudos." },
+          { icone: "🪣", texto: "Substrato para cactos com boa drenagem. Nunca deixe água parada no prato." },
+          { icone: "📏", texto: "Cresce cerca de 10–15 cm por ano em condições ideais. Repote a cada 2–3 anos." }
+        ]
+      },
+      6: {
+        nome: "Orquídea Phalaenopsis",
+        categoria: "Flores Ornamentais",
+        preco: "R$ 119,90",
+        imagem: "img/orquidea.png",
+        descricao: `A Orquídea Phalaenopsis, conhecida como orquídea-borboleta, é a espécie mais cultivada em lares e escritórios do mundo — e a mais acessível ao iniciante. Suas hastes florais elegantes carregam de 8 a 15 flores que duram de 2 a 5 meses, tornando-a um dos investimentos mais duradouros em decoração floral. Após a florada, ela descansa e reflore espontaneamente quando bem cuidada. Cada exemplar do Verde Vivo chega com pelo menos uma haste florida, em vaso de vidro transparente que permite observar as raízes. Acompanha ficha técnica completa e temporizador de rega.`,
+        infos: [
+          { label: "Luz ideal", valor: "Indireta brilhante" },
+          { label: "Rega", valor: "1× por semana (imersão)" },
+          { label: "Temperatura", valor: "18°C a 28°C" },
+          { label: "Tamanho", valor: "50–70 cm com haste" },
+          { label: "Origem", valor: "Ásia Tropical" },
+          { label: "Dificuldade", valor: "Fácil" }
+        ],
+        cuidados: [
+          { icone: "☀️", texto: "Janela de luz indireta brilhante — Leste ou Norte são ideais. Nunca sol direto." },
+          { icone: "💧", texto: "Regue por imersão: mergulhe o vaso em água por 15 minutos e deixe escorrer bem. 1× por semana." },
+          { icone: "✂️", texto: "Após as flores caírem, corte a haste acima do 2º nó — pode surgir uma nova haste lateral." },
+          { icone: "🌡️", texto: "Para estimular nova floração, exponha a temperaturas noturnas de 15–18°C por 4 semanas." },
+          { icone: "🌱", texto: "Fertilize quinzenalmente durante a primavera e verão com fertilizante específico para orquídeas." }
+        ]
+      }
+    };
+
+    // ─── Detectar ID na URL e preencher página ───
+    const params   = new URLSearchParams(window.location.search);
+    const id       = params.get('id') || localStorage.getItem('plantaId') || '1';
+    const planta   = plantas[id] || plantas[1];
+
+    // Breadcrumb
+    document.getElementById('breadcrumb-nome').textContent = planta.nome;
+
+    // Imagem
+    const img = document.getElementById('detalhe-img');
+    img.src = planta.imagem;
+    img.alt = planta.nome;
+
+    // Textos
+    document.getElementById('detalhe-categoria').textContent = planta.categoria;
+    document.getElementById('detalhe-nome').textContent      = planta.nome;
+    document.getElementById('detalhe-preco').textContent     = planta.preco + ' / unidade';
+    document.getElementById('detalhe-desc').textContent      = planta.descricao;
+
+    // Título da página
+    document.title = planta.nome + ' — Verde Vivo';
+
+    // Grid de infos
+    const grid = document.getElementById('detalhe-info-grid');
+    planta.infos.forEach(info => {
+      grid.innerHTML += `
+        <div class="info-item">
+          <div class="info-label">${info.label}</div>
+          <div class="info-valor">${info.valor}</div>
+        </div>`;
+    });
+
+    // Cuidados
+    const cuidadosEl = document.getElementById('detalhe-cuidados');
+    let cuidadosHTML = `<h4>🌿 Guia de cuidados</h4>`;
+    planta.cuidados.forEach(c => {
+      cuidadosHTML += `
+        <div class="cuidado-item">
+          <span class="icone">${c.icone}</span>
+          <span>${c.texto}</span>
+        </div>`;
+    });
+    cuidadosEl.innerHTML = cuidadosHTML;
+
+    // ─── CHECKOUT ───
+    let stepAtual = 1;
+    let qtd = 1;
+    let metodoPag = 'cartao';
+    const precoNum = () => parseFloat(planta.preco.replace('R$ ','').replace(',','.'));
+
+    // Preencher resumo do modal
+    document.getElementById('checkout-img').src   = planta.imagem;
+    document.getElementById('checkout-nome').textContent  = planta.nome;
+    document.getElementById('checkout-preco').textContent = planta.preco + ' / unidade';
+    atualizarTotal();
+
+    // Resetar modal ao abrir
+    document.getElementById('modalCheckout').addEventListener('show.bs.modal', () => {
+      irParaStep(1);
+      qtd = 1;
+      document.getElementById('qtd-display').textContent = '1';
+      atualizarTotal();
+    });
+
+    function atualizarTotal() {
+      const t = (precoNum() * qtd).toFixed(2).replace('.',',');
+      document.getElementById('total-display').textContent = `Total: R$ ${t}`;
+    }
+
+    function alterarQtd(delta) {
+      qtd = Math.max(1, Math.min(99, qtd + delta));
+      document.getElementById('qtd-display').textContent = qtd;
+      atualizarTotal();
+    }
+
+    function selecionarPag(el, tipo) {
+      document.querySelectorAll('.pagamento-opcao').forEach(o => o.classList.remove('selecionado'));
+      el.classList.add('selecionado');
+      metodoPag = tipo;
+      document.getElementById('campos-cartao').classList.toggle('visivel', tipo === 'cartao');
+      document.getElementById('campos-pix').classList.toggle('visivel',   tipo === 'pix');
+      document.getElementById('campos-boleto').classList.toggle('visivel', tipo === 'boleto');
+    }
+
+    function irParaStep(n) {
+      stepAtual = n;
+      // Painéis
+      document.querySelectorAll('.checkout-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      // Stepper visual
+      document.querySelectorAll('.step-item').forEach(s => {
+        const sn = parseInt(s.dataset.step);
+        s.classList.remove('active','done');
+        if (sn < n)  s.classList.add('done');
+        if (sn === n) s.classList.add('active');
+      });
+      // Botão voltar
+      document.getElementById('btn-voltar-step').style.display = n > 1 ? 'inline-block' : 'none';
+      // Botão avançar / footer
+      const footer = document.getElementById('modal-footer-btns');
+      if (n === 4) {
+        footer.style.display = 'none';
+      } else {
+        footer.style.display = '';
+        document.getElementById('btn-avancar').textContent = n === 3 ? '✅ Confirmar pedido' : 'Continuar →';
+      }
+    }
+
+    function validarStep() {
+      if (stepAtual === 1) {
+        const nome  = document.getElementById('campo-nome').value.trim();
+        const email = document.getElementById('campo-email').value.trim();
+        const tel   = document.getElementById('campo-tel').value.trim();
+        if (!nome || !email || !tel) { alert('Por favor, preencha Nome, E-mail e Telefone.'); return false; }
+        if (!email.includes('@')) { alert('Informe um e-mail válido.'); return false; }
+      }
+      if (stepAtual === 2) {
+        const rua    = document.getElementById('campo-rua').value.trim();
+        const num    = document.getElementById('campo-num').value.trim();
+        const cidade = document.getElementById('campo-cidade').value.trim();
+        const estado = document.getElementById('campo-estado').value;
+        if (!rua || !num || !cidade || !estado) { alert('Por favor, preencha todos os campos obrigatórios do endereço.'); return false; }
+      }
+      if (stepAtual === 3 && metodoPag === 'cartao') {
+        const cartao = document.getElementById('campo-cartao').value.trim();
+        if (cartao.length < 16) { alert('Informe o número completo do cartão.'); return false; }
+      }
+      return true;
+    }
+
+    function avancarStep() {
+      if (!validarStep()) return;
+      if (stepAtual === 3) {
+        // Montar tela de sucesso
+        const nome    = document.getElementById('campo-nome').value.trim().split(' ')[0];
+        const frete   = document.querySelector('input[name="frete"]:checked')?.value || 'Sedex';
+        const parcelas= metodoPag === 'cartao' ? document.getElementById('campo-parcelas').value : '—';
+        const cidade  = document.getElementById('campo-cidade').value.trim() || '—';
+        const estado  = document.getElementById('campo-estado').value || '—';
+        const total   = (precoNum() * qtd).toFixed(2).replace('.',',');
+        const protocolo = 'VV-' + Math.floor(Math.random()*900000+100000);
+
+        document.getElementById('sucesso-cliente').textContent = nome || 'cliente';
+        document.getElementById('sucesso-info-box').innerHTML = `
+          <div class="sucesso-info-linha"><span>Produto</span><span>${planta.nome} × ${qtd}</span></div>
+          <div class="sucesso-info-linha"><span>Subtotal</span><span>R$ ${total}</span></div>
+          <div class="sucesso-info-linha"><span>Frete</span><span>${frete.split('—')[0].trim()}</span></div>
+          <div class="sucesso-info-linha"><span>Pagamento</span><span>${metodoPag === 'cartao' ? parcelas : metodoPag.toUpperCase()}</span></div>
+          <div class="sucesso-info-linha"><span>Destino</span><span>${cidade} / ${estado}</span></div>
+          <div class="sucesso-info-linha"><span>Protocolo</span><span style="color:var(--terracota)">${protocolo}</span></div>
+        `;
+        irParaStep(4);
+      } else {
+        irParaStep(stepAtual + 1);
+      }
+    }
+
+    function voltarStep() {
+      if (stepAtual > 1) irParaStep(stepAtual - 1);
+    }
+
+    // Máscara CPF
+    document.getElementById('campo-cpf').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,11);
+      v = v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+      e.target.value = v;
+    });
+
+    // Máscara cartão
+    document.getElementById('campo-cartao').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,16);
+      v = v.replace(/(\d{4})(?=\d)/g,'$1 ');
+      e.target.value = v;
+    });
+
+    // Máscara CEP
+    document.getElementById('campo-cep').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,8);
+      if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5);
+      e.target.value = v;
+    });
+  </script>
+</body>
+</html>
